@@ -265,40 +265,9 @@ docker compose up -d      # Redis
 | `GOOGLE_SHEETS_CREDENTIALS_LOCATION` | 서비스 계정 키 경로 | 없음 |
 | `GOOGLE_FORMS_ENABLED` | Forms 사용 여부 | `false` |
 | `GOOGLE_FORMS_OAUTH_CREDENTIALS_LOCATION`, `GOOGLE_FORMS_TOKEN_DIRECTORY` | OAuth 파일, 토큰 경로 | 없음 |
+| `ADMIN_INTERNAL_TOKEN` | 내부 관리 API 토큰 (`aiops-relay`와 같은 값) | **필수** (`changeme` 불가) |
 
 운영 환경에서는 개발용 기본값을 반드시 새 값으로 바꾸세요.
-
-</details>
-
-<details>
-<summary><b>배포 방법 보기</b></summary>
-
-<br>
-
-**백엔드 서버**
-
-- [ ] `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` 설정
-- [ ] `ECR_REGISTRY`, `ECR_REPOSITORY`, `ADMIN_INTERNAL_TOKEN` 설정
-- [ ] 홈 디렉터리에 `ohgiraffer-sheets-key.json`, `ohgiraffer-forms-oauth-client.json`, `forms-tokens/` 준비
-- [ ] `promtail-backend-config.yml`의 `clients.url`을 모니터링 서버 주소로 변경
-- [ ] `promtail` 볼륨에 `app-logs:/var/log/campflow:ro` 추가
-- [ ] 실제 데이터가 있다면 백업 후 `spring.flyway.locations`에서 `db/seed/be3` 제외
-
-```bash
-docker compose -f docker-compose-backend.yml up -d
-```
-
-**모니터링 서버**
-
-- [ ] `loki`에서 자기 자신을 가리키는 `depends_on` 삭제
-- [ ] `GRAFANA_ADMIN_PASSWORD` 설정 (없으면 `admin` / `admin`)
-- [ ] 3000, 3100, 9090 포트 접근 제한
-- [ ] `docker/prometheus/prometheus.yml`의 수집 대상 변경
-
-```bash
-export GRAFANA_ADMIN_PASSWORD='<강력한 비밀번호>'
-docker compose -f docker-compose-monitor.yml up -d
-```
 
 </details>
 
